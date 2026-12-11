@@ -132,7 +132,3 @@ Use `evaluation/test_questions.json` as a starting point. Replace the placeholde
 - Retrieval quality depends on document quality, chunk size, and the embedding model.
 - A local language model may still make mistakes. Check every answer against the cited source text.
 - The sample HR policies (if used) are demonstration materials only, not real legal or company policies.
-
-## GitHub submission
-
-Before committing, ensure `chroma_db/`, `.venv/`, and large model files are not included. Push the source code, README, evaluation file, and only sample documents you are permitted to share.
