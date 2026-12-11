@@ -1,101 +1,54 @@
 # DocuMind – Document Q&A Assistant Using RAG
 
-A local Retrieval-Augmented Generation (RAG) demonstration. Upload text-based PDF documents, extract and chunk the text, create embeddings using Sentence Transformers, store those vectors in ChromaDB, retrieve relevant passages, and generate a grounded answer with a local Ollama model.
+## About the Project
 
-## Technology
+DocuMind is a simple application that helps users find information from PDF documents.
 
-- Python 3.11 (recommended for this setup)
+Normally, we need to open a PDF and search through different pages to find an answer. In this project, users can upload PDF files and ask questions directly. The application reads the documents, finds the related information and generates an answer.
+
+It uses RAG (Retrieval-Augmented Generation) to find answers from uploaded documents instead of depending only on the language model's general knowledge.
+
+## Technologies Used
+
+- Python
 - Streamlit
 - PyPDF
-- Sentence Transformers: `all-MiniLM-L6-v2`
-- ChromaDB (persistent local database)
-- Ollama: `llama3.2:3b`
+- Sentence Transformers
+- ChromaDB
+- Ollama
+- Qwen 2.5 (0.5B)
 
-## 1. Prerequisites
+## Project Features
 
-Install:
+- Upload multiple PDF documents.
+- Extract text from PDF files.
+- Split the text into smaller sections.
+- Convert text into embeddings.
+- Store document information in ChromaDB.
+- Search for relevant information based on user questions.
+- Generate answers using a local language model.
+- Display the source document and page number.
+- Handle questions when the required information is not available.
 
-1. Python 3.11 from https://www.python.org/downloads/
-2. Visual Studio Code from https://code.visualstudio.com/
-3. Git from https://git-scm.com/downloads
-4. Ollama from https://ollama.com/download
+## How the Project Works
 
-During Python installation on Windows, enable **Add Python to PATH**.
+1. The user uploads PDF documents.
+2. The application extracts text from the PDFs.
+3. The extracted text is divided into smaller chunks.
+4. Embeddings are created using Sentence Transformers.
+5. The embeddings are stored in ChromaDB.
+6. The user asks a question.
+7. The application searches for related information.
+8. The retrieved content is sent to the Ollama model.
+9. The application displays the answer along with its source information.
 
-## 2. Open the project
-
-Open this folder in VS Code. Open **Terminal → New Terminal**. Ensure the terminal is PowerShell and its current folder is this project folder.
-
-## 3. Create and activate a virtual environment
-
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-If PowerShell blocks activation, run this in the same terminal, then activate again:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.venv\Scripts\Activate.ps1
-```
-
-## 4. Install Python packages
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-The first installation may take time because the embedding library installs machine-learning dependencies.
-
-## 5. Download and test the local language model
-
-Open a second PowerShell terminal and run:
-
-```powershell
-ollama pull llama3.2:3b
-ollama run llama3.2:3b
-```
-
-Ask it a simple question. After it responds, type `/bye` to exit the interactive model. Keep Ollama running in the background. The application calls its local HTTP API at `http://localhost:11434`.
-
-If your computer struggles with the 3B model, install the smaller model:
-
-```powershell
-ollama pull llama3.2:1b
-```
-
-Then change `OLLAMA_MODEL = "llama3.2:3b"` to `OLLAMA_MODEL = "llama3.2:1b"` in `rag/rag_pipeline.py`.
-
-## 6. Run the application
-
-Return to the project terminal (with `.venv` activated):
-
-```powershell
-python -m streamlit run app.py
-```
-
-Streamlit opens the application in your browser, usually at `http://localhost:8501`.
-
-## 7. Use the application
-
-For a first test, use the five fictional demonstration PDFs in `sample_documents/`. They are synthetic test data, not real company policies.
-
-1. In the left sidebar, select one or more text-based PDF files.
-2. Click **Process uploaded PDFs**.
-3. Wait for the success message and check the number of stored text chunks.
-4. Enter a question in the chat box at the bottom.
-5. Read the answer and expand **View retrieved source passages** to inspect the source document and page number.
-6. Ask a question whose answer is not in the PDFs. The assistant should say the information is unavailable.
-
-The included demonstration PDFs let you test the complete flow immediately. For a final academic submission, consider using a set of relevant public documents and update the evaluation answers accordingly. The vector database is saved locally in `chroma_db/`. Reopening the app does not require re-indexing the same PDF content. Do not upload confidential company documents to a public repository.
-
-## Project structure
+## Project Folder Structure
 
 ```text
 DocuMind-RAG/
+│
 ├── app.py
+│
 ├── rag/
 │   ├── __init__.py
 │   ├── document_loader.py
@@ -103,32 +56,180 @@ DocuMind-RAG/
 │   ├── embeddings.py
 │   ├── vector_store.py
 │   └── rag_pipeline.py
+│
 ├── evaluation/
 │   └── test_questions.json
+│
 ├── sample_documents/
+│
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+├── REPORT_TEMPLATE.md
+└── .gitignore
 ```
 
-## Troubleshooting
+The `chroma_db` folder is created automatically when documents are processed. It is stored locally and is not uploaded to GitHub.
 
-- **`py` or `python` is not recognized:** reinstall Python and select **Add Python to PATH**, then restart VS Code.
-- **Activation is blocked:** use the process-scoped PowerShell command in Step 3.
-- **Ollama connection refused:** open a separate terminal and run `ollama serve`; if it says the server is already running, leave it alone.
-- **Model not found:** run `ollama pull llama3.2:3b` and check the spelling in `rag/rag_pipeline.py`.
-- **PDF has no text:** the PDF is probably scanned. Use a text-selectable PDF; OCR is not part of this version.
-- **The first run is slow:** the embedding model downloads the first time and is cached for later runs.
-- **Duplicate document skipped:** the app recognises identical PDF content and avoids indexing it twice.
+## Requirements
 
-## Evaluation
+Install the following before running the project:
 
-Use `evaluation/test_questions.json` as a starting point. Replace the placeholder expected answers and filenames with facts from your own uploaded PDFs. Test 10–15 questions, including at least two questions that cannot be answered from the uploaded documents. Record whether the retrieved source and answer are correct.
+- Python 3.11
+- Visual Studio Code
+- Git
+- Ollama
 
-## Important limitations
+Download links:
 
-- This is a local prototype, not a production enterprise system.
-- PDF text extraction does not read text inside scanned images or complex tables reliably.
-- Retrieval quality depends on document quality, chunk size, and the embedding model.
-- A local language model may still make mistakes. Check every answer against the cited source text.
-- The sample HR policies (if used) are demonstration materials only, not real legal or company policies.
+- Python: https://www.python.org/downloads/
+- VS Code: https://code.visualstudio.com/
+- Git: https://git-scm.com/downloads
+- Ollama: https://ollama.com/download
+
+## Installation Steps
+
+### 1. Clone the Project
+
+Open the VS Code terminal and run:
+
+```powershell
+git clone https://github.com/vishald12a-jpg/DocuMind-RAG.git
+```
+
+Open the project folder:
+
+```powershell
+cd DocuMind-RAG
+```
+
+### 2. Create a Virtual Environment
+
+```powershell
+py -3.11 -m venv .venv
+```
+
+### 3. Activate the Environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+If activation is blocked, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Then activate it again.
+
+### 4. Install the Required Packages
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 5. Download the Ollama Model
+
+Download the model:
+
+```powershell
+ollama pull qwen2.5:0.5b
+```
+
+Run the model to check whether it is working:
+
+```powershell
+ollama run qwen2.5:0.5b
+```
+
+After testing, type `/bye` to exit.
+
+Make sure the model name in `rag/rag_pipeline.py` is:
+
+```python
+OLLAMA_MODEL = "qwen2.5:0.5b"
+```
+
+## How to Run the Project
+
+After completing the installation, run:
+
+```powershell
+python -m streamlit run app.py
+```
+
+The application will open in your browser.
+
+If it does not open automatically, visit:
+
+http://localhost:8501
+
+## How to Use the Application
+
+1. Open the application.
+2. Upload the sample PDF documents from the `sample_documents` folder.
+3. Click **Process uploaded PDFs**.
+4. Wait until document processing is completed.
+5. Enter a question in the chat box.
+6. View the generated answer.
+7. Expand **View retrieved source passages** to check where the information came from.
+
+The sample PDFs contain fictional policy information and are provided only for project testing.
+
+## Sample Evaluation Questions
+
+The project includes 12 questions to check whether the application is working correctly.
+
+Some examples are:
+
+1. How many days of annual leave does a full-time employee receive?
+2. How should an employee request planned leave?
+3. What are the rules for recording working hours?
+4. Can employees work remotely?
+5. Which expenses can employees claim for reimbursement?
+6. What proof must be submitted with an expense claim?
+7. How should employees report a potential conflict of interest?
+8. What should an employee do if they notice a possible data security incident?
+
+The remaining questions are available in `evaluation/test_questions.json`.
+
+The evaluation checks whether the correct answer is generated, whether the correct document is retrieved and whether the answer is supported by the source.
+
+The results are recorded in `evaluation_results.xlsx`.
+
+## Limitations
+
+- The application works with text-based PDF documents.
+- Scanned PDFs are not supported because OCR is not included.
+- Answer quality depends on the uploaded documents.
+- Sometimes the local language model may take longer to respond.
+- Generated answers should always be checked against the original document.
+
+## Future Improvements
+
+- Add support for Word documents.
+- Add OCR for scanned PDFs.
+- Improve answer accuracy.
+- Support more language models.
+- Improve the user interface.
+- Add more test questions for evaluation.
+
+## Author
+
+**Vishal D.**
+
+B.E. Computer Science and Engineering  
+Agni College of Technology
+
+GitHub: https://github.com/vishald12a-jpg
+
+## Project Details
+
+**Project Name:** DocuMind – Document Q&A Assistant Using RAG
+
+**Domain:** AI and Machine Learning
+
+**Technology:** Python, Streamlit, ChromaDB, Sentence Transformers and Ollama
+
+**GitHub Repository:** https://github.com/vishald12a-jpg/DocuMind-RAG
