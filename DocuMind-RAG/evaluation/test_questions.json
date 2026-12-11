@@ -1,0 +1,62 @@
+[
+  {
+    "question": "How many days of annual leave does a full-time employee receive?",
+    "expected_answer": "Regular full-time employees receive 18 paid annual leave days per calendar year, credited at 1.5 days per completed month.",
+    "source_document": "Leave_Policy.pdf"
+  },
+  {
+    "question": "How should an employee request planned leave?",
+    "expected_answer": "Submit the request through the HR portal at least five working days before leave and obtain reporting manager approval.",
+    "source_document": "Leave_Policy.pdf"
+  },
+  {
+    "question": "What should an employee do if they are unable to attend work due to illness?",
+    "expected_answer": "Inform the reporting manager before 9:00 a.m. on the working day. If the illness lasts more than two consecutive working days, submit a medical certificate to HR.",
+    "source_document": "Attendance_Policy.pdf"
+  },
+  {
+    "question": "What are the rules for recording working hours?",
+    "expected_answer": "Employees must record their own start and end times in the company attendance system each working day and must not record attendance for another person.",
+    "source_document": "Attendance_Policy.pdf"
+  },
+  {
+    "question": "Can employees work remotely, and who must approve it?",
+    "expected_answer": "Eligible employees may work remotely up to two days per week when their role permits it, with prior written approval from their reporting manager.",
+    "source_document": "Remote_Work_Policy.pdf"
+  },
+  {
+    "question": "What security practices must remote employees follow?",
+    "expected_answer": "Use a company-issued or approved device, connect through the approved VPN, and do not access confidential information over open public Wi-Fi without the VPN.",
+    "source_document": "Remote_Work_Policy.pdf"
+  },
+  {
+    "question": "Which expenses can employees claim for reimbursement?",
+    "expected_answer": "Approved business travel, authorised local taxi fares, and business meals up to INR 600 per employee per day may be claimed.",
+    "source_document": "Expense_Reimbursement_Policy.pdf"
+  },
+  {
+    "question": "What proof must be submitted with an expense claim?",
+    "expected_answer": "An itemised receipt, a short explanation of the business purpose, and manager approval for travel claims.",
+    "source_document": "Expense_Reimbursement_Policy.pdf"
+  },
+  {
+    "question": "How should employees report a potential conflict of interest?",
+    "expected_answer": "Disclose it promptly to the Human Resources or Compliance team using the conflict-of-interest declaration form.",
+    "source_document": "Code_of_Conduct.pdf"
+  },
+  {
+    "question": "What should an employee do if they notice a possible data security incident?",
+    "expected_answer": "Report it to the IT Security team within 24 hours.",
+    "source_document": "Code_of_Conduct.pdf"
+  },
+  {
+    "question": "What is the procedure for requesting parental leave?",
+    "expected_answer": "The demonstration documents do not contain a parental leave procedure. The assistant should say the information is unavailable.",
+    "source_document": "Not present in sample documents"
+  },
+  {
+    "question": "What is the policy on sharing account passwords?",
+    "expected_answer": "Employees must never share passwords or authentication codes.",
+    "source_document": "Code_of_Conduct.pdf"
+  }
+]
